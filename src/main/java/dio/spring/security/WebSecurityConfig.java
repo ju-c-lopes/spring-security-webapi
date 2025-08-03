@@ -19,6 +19,10 @@ public class WebSecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
+                    .requestMatchers("/").permitAll()
+                    .requestMatchers("/login").permitAll()
+                    .requestMatchers("/users").hasAnyRole("USERS", "MANAGERS")
+                    .requestMatchers("/managers").hasRole("MANAGERS")
                     .anyRequest().authenticated()
                 )
                 .httpBasic(Customizer.withDefaults());
